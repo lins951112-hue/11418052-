@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>六扇門時尚湯鍋 6owldoor - 重塑火鍋時尚學</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+    <style>
+        :root {
+            --primary: #7D0010;
+            --primary-light: #A21921;
+            --secondary: #A68B5E;
+            --accent: #E5C282;
+            --surface: #FDFBF7;
+            --surface-dark: #F5F2EA;
+            --on-surface: #1A1A1A;
+            --on-surface-variant: #4A4A4A;
+            --white: #ffffff;
+            --glass: rgba(253, 251, 247, 0.8);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--surface);
+            color: var(--on-surface);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        /* Layout Helpers */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--on-surface);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 99px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(125, 0, 16, 0.2);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .btn-hero-main {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            opacity: 0.5;
+        }
+
+        /* About Section */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 2rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        .floating-badge {
+            position: absolute;
+            bottom: -1.5rem;
+            right: -1.5rem;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px rgba(125, 0, 16, 0.3);
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .floating-badge {
+                display: block;
+            }
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tagline {
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background-color: var(--surface-dark);
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .feature-item .icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Buffet Section */
+        .buffet {
+            background-color: var(--surface-dark);
+            text-align: center;
+        }
+
+        .buffet-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            .buffet-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .buffet-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .buffet-icon {
+            width: 6rem;
+            height: 6rem;
+            background-color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .buffet-item:hover .buffet-icon {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-10px);
+        }
+
+        .buffet-icon .material-symbols-outlined {
+            font-size: 2.5rem;
+        }
+
+        /* Menu Section */
+        .menu-header {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .menu-header {
+                flex-direction: row;
+            }
+        }
+
+        .menu-header div {
+            text-align: left;
+            width: 100%;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tab {
+            padding: 0.5rem 1.5rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            background-color: var(--surface-dark);
+            color: var(--on-surface-variant);
+            transition: var(--transition);
+        }
+
+        .tab.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .menu-card {
+            transition: var(--transition);
+        }
+
+        .menu-img {
+            aspect-ratio: 4/3;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            position: relative;
+            background-color: var(--surface-dark);
+        }
+
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .menu-card:hover .menu-img img {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--primary);
+            color: var(--white);
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-info h3 {
+            font-size: 1.25rem;
+        }
+
+        .price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .menu-desc {
+            font-size: 0.875rem;
+            color: var(--on-surface-variant);
+        }
+
+        /* Locations Section */
+        .locations {
+            background-color: var(--surface-dark);
+        }
+
+        .info-card {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            background-color: var(--white);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            flex-shrink: 0;
+        }
+
+        .map-container {
+            border-radius: 2rem;
+            overflow: hidden;
+            height: 500px;
+            border: 8px solid var(--white);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--on-surface);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        .footer-logo .logo-text {
+            color: var(--accent);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .footer-desc {
+            color: rgba(255,255,255,0.6);
+            max-width: 400px;
+        }
+
+        .footer-links h4 {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background-color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <span class="logo-text font-display">6OWLDOOR</span>
+                    <span class="logo-sub">Fashion Pot</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#about">關於六扇門</a>
+                    <a href="#features">特色亮點</a>
+                    <a href="#menu">精選菜單</a>
+                    <a href="#locations">門市資訊</a>
+                </div>
+                <button class="btn-primary">線上訂位</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg">
+                <img src="hero.png" alt="六扇門時尚湯鍋">
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="font-display">時尚湯鍋，<br><span>美味饗宴</span></h1>
+                <p>在現代美學的空間中，體驗超過三十種湯底的極致層次。六扇門將傳統熱情與時尚設計完美融合，打造專屬您的暖心時刻。</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn-hero-main">查看精選菜單</a>
+                    <a href="#about" class="btn-outline">了解更多</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span class="material-symbols-outlined">expand_more</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-padding reveal">
+            <div class="container">
+                <div class="grid-2">
+                    <div class="about-image">
+                        <img src="interior.png" alt="餐廳內裝">
+                        <div class="floating-badge">
+                            <p style="font-weight: 700; margin-bottom: 2px;">精緻空間設計</p>
+                            <p style="font-size: 0.6rem; opacity: 0.7;">Modern Industrial Aesthetic</p>
+                        </div>
+                    </div>
+                    <div class="about-content">
+                        <span class="tagline">Brand Essence</span>
+                        <h2>重塑火鍋時尚學</h2>
+                        <p style="color: var(--on-surface-variant); margin-bottom: 2rem; font-size: 1.1rem;">六扇門時尚湯鍋不僅是一間餐廳，更是一種生活態度的展現。我們致力於在極簡工業風的寬敞空間中，提供最極致的視覺與味覺享受。</p>
+                        <div class="feature-grid">
+                            <div class="feature-item">
+                                <div class="icon material-symbols-outlined">restaurant</div>
+                                <h4 style="font-size: 1.5rem; margin-bottom: 0.25rem;">30+</h4>
+                                <p style="font-size: 0.75rem; color: var(--on-surface-variant);">多樣化湯底選擇</p>
+                            </div>
+                            <div class="feature-item">
+                                <div class="icon material-symbols-outlined">inventory_2</div>
+                                <h4 style="font-size: 1.5rem; margin-bottom: 0.25rem;">嚴選</h4>
+                                <p style="font-size: 0.75rem; color: var(--on-surface-variant);">季節鮮食供應</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buffet Section -->
+        <section id="features" class="section-padding buffet reveal">
+            <div class="container">
+                <div style="margin-bottom: 4rem;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">自助吧吃到飽</h2>
+                    <p style="color: var(--on-surface-variant);">無限供應的驚喜，讓美味更完整。</p>
+                </div>
+                <div class="buffet-grid">
+                    <div class="buffet-item">
+                        <div class="buffet-icon">
+                            <span class="material-symbols-outlined">rice_bowl</span>
+                        </div>
+                        <h4 style="font-weight: 600;">米食麵食</h4>
+                    </div>
+                    <div class="buffet-item">
+                        <div class="buffet-icon">
+                            <span class="material-symbols-outlined">icecream</span>
+                        </div>
+                        <h4 style="font-weight: 600;">頂級冰淇淋</h4>
+                    </div>
+                    <div class="buffet-item">
+                        <div class="buffet-icon">
+                            <span class="material-symbols-outlined">coffee</span>
+                        </div>
+                        <h4 style="font-weight: 600;">現磨咖啡</h4>
+                    </div>
+                    <div class="buffet-item">
+                        <div class="buffet-icon">
+                            <span class="material-symbols-outlined">theater_comedy</span>
+                        </div>
+                        <h4 style="font-weight: 600;">爆米花點心</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="section-padding reveal">
+            <div class="container">
+                <div class="menu-header">
+                    <div>
+                        <h2 style="font-size: 2.5rem;">精選菜單</h2>
+                        <p style="color: var(--on-surface-variant);">尋找您的靈魂湯底，體驗極致美味。</p>
+                    </div>
+                    <div class="filter-tabs">
+                        <button class="tab active">經典</button>
+                        <button class="tab">人氣</button>
+                        <button class="tab">新品</button>
+                    </div>
+                </div>
+
+                <div class="menu-grid">
+                    <!-- Item 1 -->
+                    <div class="menu-card">
+                        <div class="menu-img">
+                            <img src="menu_kimchi.png" alt="招牌泡菜鍋">
+                            <div class="badge">Best Seller</div>
+                        </div>
+                        <div class="menu-info">
+                            <h3>招牌韓式泡菜鍋</h3>
+                            <span class="price">NT$ 180</span>
+                        </div>
+                        <p class="menu-desc">正宗韓式泡菜，湯頭酸辣回甘，開胃首選。</p>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="menu-card">
+                        <div class="menu-img" style="display: flex; align-items: center; justify-content: center;">
+                            <span class="material-symbols-outlined" style="font-size: 4rem; opacity: 0.1;">restaurant</span>
+                        </div>
+                        <div class="menu-info">
+                            <h3>香濃起司牛奶鍋</h3>
+                            <span class="price">NT$ 220</span>
+                        </div>
+                        <p class="menu-desc">濃郁鮮乳搭配金黃起司，口感滑順如絲。</p>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="menu-card">
+                        <div class="menu-img" style="display: flex; align-items: center; justify-content: center;">
+                            <span class="material-symbols-outlined" style="font-size: 4rem; opacity: 0.1;">restaurant</span>
+                        </div>
+                        <div class="menu-info">
+                            <h3>頂級霜降牛鍋</h3>
+                            <span class="price">NT$ 300</span>
+                        </div>
+                        <p class="menu-desc">加大肉量 50%，油花分佈均勻，肉質細嫩。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations Section -->
+        <section id="locations" class="section-padding locations reveal">
+            <div class="container">
+                <div class="grid-2">
+                    <div>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 2.5rem;">門市資訊</h2>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <span class="material-symbols-outlined">location_on</span>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1.2rem; margin-bottom: 0.25rem;">汐止忠孝東店</h4>
+                                <p style="color: var(--on-surface-variant);">新北市汐止區忠孝東路 458 號</p>
+                            </div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-icon">
+                                <span class="material-symbols-outlined">call</span>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1.2rem; margin-bottom: 0.25rem;">聯絡電話</h4>
+                                <p style="color: var(--on-surface-variant);">(02) 8647-5166</p>
+                            </div>
+                        </div>
+                        <div class="info-card" style="margin-bottom: 3rem;">
+                            <div class="info-icon">
+                                <span class="material-symbols-outlined">schedule</span>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1.2rem; margin-bottom: 0.25rem;">營業時間</h4>
+                                <p style="color: var(--on-surface-variant);">週一至週日 11:00 - 23:00</p>
+                            </div>
+                        </div>
+                        <a href="https://share.google/0EECDnxWBuIT593Rq" target="_blank" class="btn-primary" style="padding: 1rem 3rem; border-radius: 0.75rem; text-decoration: none; text-align: center;">
+                            <span class="material-symbols-outlined" style="font-size: 1rem; vertical-align: middle; margin-right: 0.5rem;">directions</span>
+                            開啟導航
+                        </a>
+                    </div>
+                    <div class="map-container">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=%E5%85%AD%E6%89%87%E9%96%80%E6%99%82%E5%B0%9A%E6%B9%AF%E9%8D%8B-%E6%B1%90%E6%AD%A2%E5%BF%A0%E5%AD%9D%E6%9D%B1%E5%BA%97&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <span class="footer-logo font-display">6OWLDOOR</span>
+                    <p class="footer-desc">時尚湯鍋的定義者，為每一位食客提供最優質的用餐體驗。在六扇門，我們不僅供應美味，更創造回憶。</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速連結</h4>
+                    <ul>
+                        <li><a href="#about">關於我們</a></li>
+                        <li><a href="#features">特色亮點</a></li>
+                        <li><a href="#menu">精選菜單</a></li>
+                        <li><a href="#locations">門市資訊</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>關注我們</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-btn"><span class="material-symbols-outlined" style="font-size: 1.2rem;">public</span></a>
+                        <a href="#" class="social-btn"><span class="material-symbols-outlined" style="font-size: 1.2rem;">link</span></a>
+                        <a href="#" class="social-btn"><span class="material-symbols-outlined" style="font-size: 1.2rem;">mail</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 6owldoor (六扇門時尚湯鍋). All rights reserved.</p>
+                <div style="display: flex; gap: 2rem;">
+                    <a href="#" style="color: inherit; text-decoration: none;">隱私權政策</a>
+                    <a href="#" style="color: inherit; text-decoration: none;">服務條款</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Simple Tab Interaction
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
